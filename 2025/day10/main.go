@@ -26,6 +26,8 @@ func formatData(rows []string) []string {
 func part1(data []string, v *utils.Visualiser) {
 
 	if v != nil {
+		utils.EnterVisualMode()
+
 		for idx := range data {
 			// map machine/line
 			v.RegisterMachine(idx)
@@ -64,7 +66,10 @@ func part1(data []string, v *utils.Visualiser) {
 	wg.Wait()
 
 	// RESULTS OUTPUT
-	// showResults(results, totalCount, false)
+	if v != nil {
+		// 	showResults(results, totalCount, false)
+		utils.ExitVisualMode()
+	}
 	fmt.Println("Part 1:", totalCount)
 }
 
@@ -95,6 +100,7 @@ func interactivePart2(data []string, v *utils.Visualiser) {
 
 func part2(data []string, v *utils.Visualiser) {
 	if v != nil {
+		utils.EnterVisualMode()
 		for idx := range data {
 			// map machine/line
 			v.RegisterMachine(idx)
@@ -155,7 +161,10 @@ func part2(data []string, v *utils.Visualiser) {
 	wg.Wait()
 
 	// RESULTS OUTPUT
-	// showResults(results, totalCount, true)
+	if v != nil {
+		showResults(results, totalCount, true)
+		utils.ExitVisualMode()
+	}
 
 	fmt.Println("Part 2:", totalCount)
 }

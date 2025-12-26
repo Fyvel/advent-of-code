@@ -165,6 +165,8 @@ func main() {
 
 	withVisual := os.Getenv("AOC_VISUAL") == "1"
 	if withVisual {
+		utils.EnterVisualMode()
+		defer utils.ExitVisualMode()
 		part2visualAsync(formattedData)
 	}
 }

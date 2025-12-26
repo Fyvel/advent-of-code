@@ -132,6 +132,8 @@ func part1(junctionBoxes JunctionBoxes, withVisual bool) {
 	})
 
 	if withVisual {
+		utils.EnterVisualMode()
+		defer utils.ExitVisualMode()
 		top3 := 3
 		renderCircuits(circuits, top3)
 
@@ -245,7 +247,9 @@ func part2(junctionBoxes JunctionBoxes, withVisual bool) {
 	}
 
 	if withVisual {
+		utils.EnterVisualMode()
 		renderCircuits([][]Vector{maxCircuitPath}, 1)
+		utils.ExitVisualMode()
 	}
 
 	fmt.Printf("Part 2: %d\n", multiplyLastConnectionX)

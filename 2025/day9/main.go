@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	viewportWidth  = 16 * 10
-	viewportHeight = 9 * 10
+	viewportWidth  = 16 * 7
+	viewportHeight = 9 * 7
 )
 
 func readData() ([]string, error) {
@@ -157,6 +157,9 @@ func (coords *Coords) BuildGrid() [][]string {
 }
 
 func part1(data Coords, withVisuals bool) {
+	if withVisuals {
+		utils.EnterVisualMode()
+	}
 	coords := make(Coords, len(data))
 	copy(coords, data)
 
@@ -207,6 +210,10 @@ func part1(data Coords, withVisuals bool) {
 	sort.Slice(pairs, func(a, b int) bool { return pairs[a].Area > pairs[b].Area })
 
 	largestRectangle := pairs[0]
+
+	if withVisuals {
+		utils.ExitVisualMode()
+	}
 	fmt.Println("Part 1:", largestRectangle.Area)
 }
 
@@ -227,6 +234,9 @@ var cellRenderer = func(ctx utils.CellRenderContext) string {
 }
 
 func part2(data Coords, withVisuals bool) {
+	if withVisuals {
+		utils.EnterVisualMode()
+	}
 	redTiles := map[Coord]bool{}
 	redTilesX := map[int][]Coord{}
 	redTilesY := map[int][]Coord{}
@@ -312,7 +322,7 @@ func part2(data Coords, withVisuals bool) {
 
 	var wg sync.WaitGroup
 
-	for w := 0; w < numWorkers; w++ {
+	for w := range numWorkers {
 		start := w * chunkSize
 		end := min(start+chunkSize, len(redTilesList))
 		if start >= len(redTilesList) {
@@ -359,6 +369,10 @@ func part2(data Coords, withVisuals bool) {
 
 	wg.Wait()
 
+	if withVisuals {
+		utils.ExitVisualMode()
+	}
+
 	fmt.Println("Part 2:", largestRectangle)
 }
 
@@ -369,7 +383,7 @@ func main() {
 		return
 	}
 
-	withVisual := os.Getenv("AOC_VISUAL") == "1"
+	withVisual := true // os.Getenv("AOC_VISUAL") == "1"
 
 	formattedData := formatData(data)
 	part1(formattedData, withVisual)

@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"aoc2025/utils"
 	"fmt"
 	"strings"
 	"sync"
@@ -142,4 +143,12 @@ func (v *Visualiser) Complete(bankIdx int, bank, joltage string, usedIndices map
 	fmt.Printf("\r✓ 🔋%s <- %s\033[K", colourisedJoltage, colourisedBank)
 	v.moveDown(currentLine - line)
 	v.mu.Unlock()
+}
+
+func EnterVisualMode() {
+	utils.EnterVisualMode()
+}
+
+func ExitVisualMode() {
+	utils.ExitVisualMode()
 }

@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"aoc2025/utils"
 	"fmt"
 	"strings"
 	"sync"
@@ -267,4 +268,12 @@ func (v *Visualiser) CompleteJoltage(machineIdx int, joltage []int, buttons [][]
 	v.mu.Unlock()
 
 	time.Sleep(v.delay)
+}
+
+func EnterVisualMode() {
+	utils.EnterVisualMode()
+}
+
+func ExitVisualMode() {
+	utils.ExitVisualMode()
 }
