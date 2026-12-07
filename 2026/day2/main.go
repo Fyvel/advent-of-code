@@ -26,8 +26,8 @@ func main() {
 
 	fmt.Println("===AoC 2026 - Day 2===")
 
-	// star1 := part1("roygbv", data)
-	// fmt.Println("Part 1: ", star1)
+	star1 := part1("roygbv", data)
+	fmt.Println("Part 1: ", star1)
 
 	star2 := part2("roygbv", data)
 	fmt.Println("Part 2: ", star2)
@@ -101,7 +101,7 @@ func part2(pattern string, program string) int {
 	// fmt.Println(sorted)
 
 	reprogrammed := arrange(program, sorted)
-	fmt.Println(reprogrammed)
+	// fmt.Println(reprogrammed)
 
 	score := part1("roygbv", reprogrammed)
 
